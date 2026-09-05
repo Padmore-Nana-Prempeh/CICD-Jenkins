@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: school
+  name: school
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: school
+  strategy: {}
+  template:
+    metadata:
+      labels:
+        app: school
+    spec:
+      containers:
+      - image: pnprempeh/myapp-11:v2
+        name: myapp-11
+        resources: {}
+status: {}
