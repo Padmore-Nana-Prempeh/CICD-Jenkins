@@ -1,30 +1,13 @@
 apiVersion: v1
 kind: Service
 metadata:
-  creationTimestamp: "2026-09-05T19:46:22Z"
-  labels:
-    app: school
   name: school-svc
   namespace: default
-  resourceVersion: "1278493"
-  uid: 2ee9a653-db7d-461e-ba31-9bd3a02c6839
 spec:
-  clusterIP: 10.96.133.65
-  clusterIPs:
-  - 10.96.133.65
-  externalTrafficPolicy: Cluster
-  internalTrafficPolicy: Cluster
-  ipFamilies:
-  - IPv4
-  ipFamilyPolicy: SingleStack
-  ports:
-  - nodePort: 32501
-    port: 80
-    protocol: TCP
-    targetPort: 80
-  selector:
-    app: school
-  sessionAffinity: None
   type: NodePort
-status:
-  loadBalancer: {}
+  selector:
+    app: school          # must match the pod labels in your Deployment
+  ports:
+    - port: 80
+      targetPort: 8080   # your container's port
+      nodePort: 30080
